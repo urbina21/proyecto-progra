@@ -31,7 +31,7 @@ app.use('/api/empleado', empleadoRoutes);
 app.use('/api/pais', paisRoutes);
 app.use('/api/departamento', departamentoRoutes);
 app.use('/api/areaconocEmpleado', areaconocEmpleadoRoutes);
-app.use('/api/tituloacademicoRoutes', tituloacademicoRoutes);
+app.use('/api/tituloacademico', tituloacademicoRoutes);
 app.use('/api/tituloacadEmpleado', tituloacadEmpleadoRoutes);
 app.use('/api/areaconocimiento', areaconocimientoRoutes);
 app.use('/api/empresaempleado', empresaempleadoRoutes);

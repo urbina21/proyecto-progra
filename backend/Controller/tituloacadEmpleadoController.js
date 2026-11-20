@@ -38,13 +38,23 @@ controller.update = (req, res) => {
   });
 };
 
-controller.delete = (req,res) =>{
-    const {idtituloacademicoempleado}= req.params; 
-  req.getConnection((err,conn) => {
-      conn.query("update tituloacademicoempleado set estado = 'inactivo' where idtituloacademicoempleado =?", [idtituloacademicoempleado], (err, rows) => {
-        res.json({ message: "Registro Eliminado" }); 
-      });
-  })
+controller.delete = (req, res) => {
+  const { idtituloacademicoempleado } = req.params;
+
+  conexion.query(
+    "UPDATE tituloacadEmpleado SET estado = 'Inactivo' WHERE idtituloacademicoempleado = ?",
+    [idtituloacademicoempleado],
+    (err, result) => {
+      if (err) {
+        console.error('Error al eliminar registro:', err);
+        return res.status(500).json(err);
+      }
+      if (result.affectedRows === 0) {
+        return res.status(404).json({ message: "Registro no encontrado" });
+      }
+      res.json({ message: "Registro Eliminado" });
+    }
+  );
 };
 
 

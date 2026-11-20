@@ -38,13 +38,23 @@ controller.update = (req, res) => {
   });
 };
 
-controller.delete = (req,res) =>{
-    const {idempleado}= req.params; 
-  req.getConnection((err,conn) => {
-      conn.query("update empleado set estado = 'inactivo' where idempleado =?", [idempleado], (err, rows) => {
-        res.json({ message: "Registro Eliminado" }); 
-      });
-  })
+controller.delete = (req, res) => {
+  const { idempleado } = req.params;
+
+  conexion.query(
+    "UPDATE empleado SET estado = 'Inactivo' WHERE idempleado = ?",
+    [idempleado],
+    (err, result) => {
+      if (err) {
+        console.error('Error al eliminar empleado:', err);
+        return res.status(500).json(err);
+      }
+      if (result.affectedRows === 0) {
+        return res.status(404).json({ message: "Empleado no encontrado" });
+      }
+      res.json({ message: "Registro Eliminado" });
+    }
+  );
 };
 
 

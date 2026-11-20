@@ -8,7 +8,7 @@ import { pais } from 'src/app/interfaces/user';
   styleUrls: ['./pais.component.css']
 })
 export class PaisComponent implements OnInit{
-ruta ='/ciudad';
+ruta ='/pais';
   lista: pais[] = [];
 
   registro: pais = {

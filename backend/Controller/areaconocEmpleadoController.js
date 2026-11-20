@@ -39,14 +39,22 @@ controller.update = (req, res) => {
   });
 };
 
-controller.delete = (req,res) =>{
-    const {idareaconocimientoempleado}= req.params; 
-  req.getConnection((err,conn) => {
-      conn.query("update areaconocEmpleado set estado = 'inactivo' where idareaconocimientoempleado =?", [idareaconocimientoempleado], (err, rows) => {
-        res.json({ message: "Registro Eliminado" }); 
-      });
-  })
+controller.delete = (req, res) => {
+  const { idareaconocimientoempleado } = req.params;
+
+  conexion.query(
+    "UPDATE areaconocEmpleado SET estado = 'Inactivo' WHERE idareaconocimientoempleado = ?",
+    [idareaconocimientoempleado],
+    (err, result) => {
+      if (err) {
+        console.error('Error al eliminar registro:', err);
+        return res.status(500).json(err);
+      }
+      if (result.affectedRows === 0) {
+        return res.status(404).json({ message: "Registro no encontrado" });
+      }
+      res.json({ message: "Registro Eliminado" });
+    }
+  );
 };
-
-
 module.exports = controller;
