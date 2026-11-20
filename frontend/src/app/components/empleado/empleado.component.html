@@ -1,0 +1,102 @@
+<div class="container mt-4">
+  <div class="row">
+    
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">{{ registro.idempleado ? 'Editar Empleado' : 'Registrar Ciudad' }}</h5>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="guardar()">
+            
+            <div class="mb-3">
+              <label for="nombre" class="form-label">Nombre del Empleado</label>
+              <input 
+                type="text" 
+                id="nombre" 
+                class="form-control" 
+                name="nombre" 
+                [(ngModel)]="registro.nombre" 
+                placeholder="Escriba el nombre del empleado" 
+                required>
+            </div>
+            <div class="mb-3">
+              <label for="nombre" class="form-label">Fecha de nacimiento</label>
+              <input 
+                type="date" 
+                id="fechanacimiento" 
+                class="form-control" 
+                name="fechanacimiento" 
+                [(ngModel)]="registro.iddepartamento" 
+                placeholder="Escriba el ID del departamento" 
+                required>
+            </div>
+            <div class="mb-3">
+              <label for="direccion" class="form-label">Dirección</label>
+              <input 
+                type="text" 
+                id="direccion" 
+                class="form-control" 
+                name="direccion" 
+                [(ngModel)]="registro.direccion" 
+                placeholder="Escriba la dirección" 
+                required>
+            </div>
+            
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-success" [disabled]="!registro.nombre?.trim()">
+                {{ registro.idempleado ? 'Actualizar' : 'Guardar' }}
+              </button>
+              <button type="button" class="btn btn-secondary" (click)="limpiar()">
+                Limpiar / Cancelar
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLA DE REGISTROS -->
+    <div class="col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+          <h5 class="mb-0">Listado de Ciudades</h5>
+        </div>
+        <div class="card-body p-0">
+          <table class="table table-hover table-striped mb-0">
+            <thead class="table-light">
+              <tr>
+                <th class="ps-3" style="width: 15%;">ID</th>
+                <th>Nombre de la Ciudad</th>
+                <th class="text-center" style="width: 25%;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of lista">
+                <td class="ps-3">{{ item.idempleado }}</td>
+                <td>{{ item.nombre }}</td>
+                <td class="text-center">
+                  <!-- Botón que pasa el objeto al formulario para editar -->
+                  <button class="btn btn-info btn-sm me-2 text-white" (click)="registro = item">
+                    Editar
+                  </button>
+                  <button class="btn btn-danger btn-sm" (click)="eliminar(item.idempleado)">
+                    Eliminar
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="lista.length === 0">
+                <td colspan="3" class="text-center text-muted py-4">
+                  No hay ciudades registradas.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

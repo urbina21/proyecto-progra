@@ -97,3 +97,13 @@ CREATE TABLE tituloacademicoempleado (
     CONSTRAINT fk_tituloacademicoempleado_empleado FOREIGN KEY (idempleado) REFERENCES empleado (idempleado),
     CONSTRAINT fk_tituloacademicoempleado_titulo FOREIGN KEY (idtuloacademico) REFERENCES tituloacademico (idtuloacademico)
 );
+
+ALTER TABLE empresa ADD COLUMN estado VARCHAR(20) DEFAULT 'Activo';
+ALTER TABLE areaconocimientoempleado ADD COLUMN estado VARCHAR(20) DEFAULT 'Activo';
+ALTER TABLE ciudad ADD COLUMN estado VARCHAR(20) DEFAULT 'Activo';
+ALTER TABLE departamento ADD COLUMN estado VARCHAR(20) DEFAULT 'Activo';
+ALTER TABLE empleado ADD COLUMN estado VARCHAR(20) DEFAULT 'Activo';
+ALTER TABLE empresaempleado ADD COLUMN estado VARCHAR(20) DEFAULT 'Activo';
+ALTER TABLE pais ADD COLUMN estado VARCHAR(20) DEFAULT 'Activo';
+ALTER TABLE tituloacademico ADD COLUMN estado VARCHAR(20) DEFAULT 'Activo';
+ALTER TABLE tituloacademicoempleado ADD COLUMN estado VARCHAR(20) DEFAULT 'Activo';

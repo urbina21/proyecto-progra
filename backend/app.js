@@ -1,9 +1,15 @@
 require('dotenv').config();
-const mysql = require('mysql2'); 
 const express= require('express');
-const myConnection= require('express-myconnection');
-
+const cors = require('cors');
 const app= express();
+const mysql = require('mysql2'); 
+const myConnection= require('express-myconnection');
+var bodyParser = require('body-parser');
+
+
+app.use(cors());
+app.use(express.json());
+app.use(bodyParser.json());
 
 const conexion = mysql.createConnection({
     host: process.env.DB_HOST,
@@ -27,6 +33,15 @@ const ciudadRoutes = require('./Rutas/ciudad');
 const tituloacademicoRoutes = require('./Rutas/tituloacademico');
 const tituloacadEmpleadoRoutes = require('./Rutas/tituloacadEmpleado');
 
+app.use('/api/empresa', empresaRoutes);
+
+
+
 
 
   app.set('port', process.env.PORT || 3000);
+
+  app.listen(app.get('port'), () =>{
+    console.log("PUERTO 3000");
+});
+
