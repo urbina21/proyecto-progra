@@ -48,6 +48,7 @@
               <tr>
                 <th class="ps-3" style="width: 15%;">ID</th>
                 <th>Nombre de la Empresa</th>
+                <th>Estado</th>
                 <th class="text-center" style="width: 25%;">Acciones</th>
               </tr>
             </thead>
@@ -55,6 +56,7 @@
               <tr *ngFor="let emp of lista">
                 <td class="ps-3">{{ emp.idempresa }}</td>
                 <td>{{ emp.nombreempresa }}</td>
+                <td>{{ emp.estado }}</td>
                 <td class="text-center">
                   <!-- Botón que pasa el objeto al formulario para editar -->
                   <button class="btn btn-info btn-sm me-2 text-white" (click)="registro = emp">

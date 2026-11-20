@@ -2,7 +2,6 @@ require('dotenv').config();
 const express= require('express');
 const cors = require('cors');
 const app= express();
-const mysql = require('mysql2'); 
 const myConnection= require('express-myconnection');
 var bodyParser = require('body-parser');
 
@@ -11,17 +10,6 @@ app.use(cors());
 app.use(express.json());
 app.use(bodyParser.json());
 
-const conexion = mysql.createConnection({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
-});
-
-conexion.connect((err) => {
-    if (err) throw err;
-    console.log('Conectado a la base de datos local');
-});
 
 const empleadoRoutes = require('./Rutas/empleado');
 const empresaRoutes = require('./Rutas/empresa');
@@ -31,9 +19,21 @@ const areaconocEmpleadoRoutes = require('./Rutas/areaconocEmpleado');
 const areaconocimientoRoutes = require('./Rutas/areaconocimiento');
 const ciudadRoutes = require('./Rutas/ciudad');
 const tituloacademicoRoutes = require('./Rutas/tituloacademico');
+const empresaempleadoRoutes = require('./Rutas/empresaempleado');
 const tituloacadEmpleadoRoutes = require('./Rutas/tituloacadEmpleado');
 
 app.use('/api/empresa', empresaRoutes);
+app.use('/api/ciudad', ciudadRoutes);
+app.use('/api/empleado', empleadoRoutes);
+app.use('/api/pais', paisRoutes);
+app.use('/api/empleado', empleadoRoutes);
+app.use('/api/departamento', departamentoRoutes);
+app.use('/api/areaconocEmpleado', areaconocEmpleadoRoutes);
+app.use('/api/tituloacademicoRoutes', tituloacademicoRoutes);
+app.use('/api/tituloacadEmpleado', tituloacadEmpleadoRoutes);
+app.use('/api/areaconocimiento', areaconocimientoRoutes);
+app.use('/api/empresaempleado', empresaempleadoRoutes);
+
 
 
 

@@ -1,3 +1,55 @@
-<div class="container p-4">
+<!-- Navbar Principal -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">Recursos Humanos</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        
+        <!-- Catálogos Geográficos -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Geografía
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/pais" routerLinkActive="active">Países</a></li>
+            <li><a class="dropdown-item" routerLink="/departamento" routerLinkActive="active">Departamentos</a></li>
+            <li><a class="dropdown-item" routerLink="/ciudad" routerLinkActive="active">Ciudades</a></li>
+          </ul>
+        </li>
+
+        <!-- Entidades Principales -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/empresa" routerLinkActive="active">Empresas</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/empleado" routerLinkActive="active">Empleados</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/areaconocimiento" routerLinkActive="active">Áreas de Conocimiento</a>
+        </li>
+
+        <!-- Asignaciones / Registros Intermedios -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Registros Empleados
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" routerLink="/empresaempleado" routerLinkActive="active">Historial Laboral</a></li>
+            <li><a class="dropdown-item" routerLink="/tituloacad-empleado" routerLinkActive="active">Formación Académica</a></li>
+            <li><a class="dropdown-item" routerLink="/areaconoc-empleado" routerLinkActive="active">Capacidades</a></li>
+          </ul>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Aquí es donde Angular inyectará tus formularios mágicamente -->
+<div class="container">
   <router-outlet></router-outlet>
 </div>

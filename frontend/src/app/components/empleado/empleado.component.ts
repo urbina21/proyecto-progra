@@ -4,8 +4,8 @@ import { empleado } from 'src/app/interfaces/user';
 
 @Component({
   selector: 'app-empleado',
-  templateUrl: './ciudad.component.html',
-  styleUrls: ['./ciudad.component.css']
+  templateUrl: './empleado.component.html',
+  styleUrls: ['./empleado.component.css']
 })
 export class EmpleadoComponent implements OnInit {
   ruta ='/empleado';
@@ -21,7 +21,7 @@ export class EmpleadoComponent implements OnInit {
     nombreFB: '',
     linkFB: '',
     twitter: '',
-    fechafinpregado: undefined,
+    fechafinpregrado: undefined,
     modalidadgrado: '',
     idciudad: undefined,
     estado: 'Activo'
@@ -90,7 +90,7 @@ export class EmpleadoComponent implements OnInit {
     nombreFB: '',
     linkFB: '',
     twitter: '',
-    fechafinpregado: undefined,
+    fechafinpregrado: undefined,
     modalidadgrado: '',
     idciudad: undefined,
     estado: 'Activo'

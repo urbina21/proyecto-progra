@@ -37,6 +37,8 @@ export class CiudadComponent implements OnInit {
 
   // POST: Guardar nuevo o Actualizar existente
   guardar(): void {
+    console.log('Datos a guardar:', this.registro); 
+  
     if (this.registro.idciudad) {
       this.data.update(this.registro.idciudad, this.registro as any, this.ruta).subscribe({
         next: () => {

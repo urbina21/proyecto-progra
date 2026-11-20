@@ -1,1 +1,115 @@
-<p>empresaempleado works!</p>
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">{{ registro.idempresaempleado ? 'Editar Registro Laboral' : 'Registrar Empleo' }}</h5>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="guardar()">
+            <div class="mb-3">
+              <label for="nombre" class="form-label">ID Empleado</label>
+              <input 
+                type="number" 
+                id="idempleado" 
+                class="form-control" 
+                name="idempleado" 
+                [(ngModel)]="registro.idempleado" 
+                placeholder="Escriba el ID del empleado" 
+                required>
+            </div>
+            <div class="mb-3">
+              <label for="nombre" class="form-label">ID Empresa</label>
+              <input 
+                type="number" 
+                id="idempresa" 
+                class="form-control" 
+                name="idempresa" 
+                [(ngModel)]="registro.idempresa" 
+                placeholder="Escriba el ID de la empresa" 
+                required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">¿Es su empleo actual?</label>
+                <select class="form-control" name="esactual" [(ngModel)]="registro.esactual" required>
+                    <option [ngValue]="undefined">Seleccione una opción...</option>
+                    <option value="Si">Sí</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+            <div class="mb-3">
+              <label for="nombre" class="form-label">Área Empresa</label>
+              <input 
+                type="text" 
+                id="areaempresa" 
+                class="form-control" 
+                name="areaempresa" 
+                [(ngModel)]="registro.areaempresa" 
+                placeholder="Escriba el área" 
+                required>
+            </div>
+
+    <div class="d-grid gap-2">
+    <button type="submit" class="btn btn-success" [disabled]="!registro.idempleado || !registro.idempresa">
+        {{ registro.idempresaempleado ? 'Actualizar' : 'Guardar' }}
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="limpiar()">
+        Limpiar / Cancelar
+    </button>
+    </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLA DE REGISTROS -->
+    <div class="col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+          <h5 class="mb-0">Listado de Registros Laborales</h5>
+        </div>
+        <div class="card-body p-0">
+          <table class="table table-hover table-striped mb-0">
+            <thead class="table-light">
+              <tr>
+                <th class="ps-3" style="width: 15%;">ID</th>
+                <th>ID Empleado</th>
+                <th>ID Empresa</th>
+                <th>Es Actual</th>
+                <th>Área Empresa</th>
+                <th>Estado</th>
+                <th class="text-center" style="width: 25%;">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of lista">
+                <td class="ps-3">{{ item.idempresaempleado }}</td>
+                <td>{{ item.idempleado }}</td>
+                <td>{{ item.idempresa }}</td>
+                <td>{{ item.esactual }}</td>
+                <td>{{ item.areaempresa }}</td>
+                <td>{{ item.estado }}</td>
+                <td class="text-center">
+                  <!-- Botón que pasa el objeto al formulario para editar -->
+                  <button class="btn btn-info btn-sm me-2 text-white" (click)="registro = item">
+                    Editar
+                  </button>
+                  <button class="btn btn-danger btn-sm" (click)="eliminar(item.idempresaempleado)">
+                    Eliminar
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="lista.length === 0">
+                <td colspan="3" class="text-center text-muted py-4">
+                  No hay registros.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

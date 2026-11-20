@@ -1,20 +1,4 @@
-const mysql = require('mysql2');
-require('dotenv').config(); 
-
-const conexion = mysql.createConnection({
-  host: process.env.DB_HOST,         
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME
-});
-
-conexion.connect((err) => {
-  if (err) {
-    console.error('Error conectando a MySQL:', err.message);
-    return;
-  }
-  console.log('¡Conexión exitosa a la base de datos usando .env!');
-});
+const conexion = require('../database/database');
 
 const controller = {};
 
@@ -57,14 +41,23 @@ controller.update = (req, res) => {
   });
 };
 
-controller.delete = (req,res) =>{
-    const {idempresa}= req.params; 
-  req.getConnection((err,conn) => {
-      conn.query("update empresa set estado = 'inactivo' where idempresa =?", [idempresa], (err, rows) => {
-        res.json({ message: "Registro Eliminado" }); 
-      });
-  })
-};
+controller.delete = (req, res) => {
+  const { idempresa } = req.params;
 
+  conexion.query(
+    "UPDATE empresa SET estado = 'Inactivo' WHERE idempresa = ?",
+    [idempresa],
+    (err, result) => {
+      if (err) {
+        console.error('Error al eliminar empresa:', err);
+        return res.status(500).json(err);
+      }
+      if (result.affectedRows === 0) {
+        return res.status(404).json({ message: "Empresa no encontrada" });
+      }
+      res.json({ message: "Registro Eliminado" });
+    }
+  );
+};
 
 module.exports = controller;

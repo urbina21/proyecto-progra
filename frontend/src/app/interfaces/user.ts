@@ -4,7 +4,7 @@ export interface User{
     estado?: string;
   }
   
-export interface areaconocEmpleados {
+export interface areaconocEmpleado {
   idareaconocimientoempleado?: number;
   idempleado?: number;
   idareaconocimiento?: number;
@@ -43,7 +43,7 @@ export interface empleado {
   nombreFB?: string;
   linkFB?: string;
   twitter?: string;
-  fechafinpregado?: Date;
+  fechafinpregrado?: Date;
   modalidadgrado?: string;
   idciudad?: number;
   estado?: string;
@@ -56,11 +56,11 @@ export interface empresa {
 }
 
 export interface empresaempleado {
-  idempresaempleado: number;
+  idempresaempleado?: number;
   idempleado?: number;
   idempresa?: number;
   esactual?: string;
-  areaepresa?: Date;
+  areaempresa?: string;
   estado?: string;
 }
 

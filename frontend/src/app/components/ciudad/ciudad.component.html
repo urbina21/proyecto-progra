@@ -23,7 +23,7 @@
             <div class="mb-3">
               <label for="nombre" class="form-label">ID departamento</label>
               <input 
-                type="text" 
+                type="number" 
                 id="iddepartamento" 
                 class="form-control" 
                 name="iddepartamento" 
@@ -33,7 +33,7 @@
             </div>
 
             <div class="d-grid gap-2">
-              <button type="submit" class="btn btn-success" [disabled]="!registro.nombre?.trim()">
+              <button type="submit" class="btn btn-success" [disabled]="!registro.nombre?.trim() || !registro.iddepartamento">
                 {{ registro.idciudad ? 'Actualizar' : 'Guardar' }}
               </button>
               <button type="button" class="btn btn-secondary" (click)="limpiar()">
@@ -59,6 +59,7 @@
                 <th class="ps-3" style="width: 15%;">ID</th>
                 <th>Nombre de la Ciudad</th>
                 <th>ID Departamento</th>
+                <th>Estado</th>
                 <th class="text-center" style="width: 25%;">Acciones</th>
               </tr>
             </thead>
@@ -67,6 +68,7 @@
                 <td class="ps-3">{{ item.idciudad }}</td>
                 <td>{{ item.nombre }}</td>
                 <td>{{ item.iddepartamento }}</td>
+                <td>{{ item.estado }}</td>
                 <td class="text-center">
                   <!-- Botón que pasa el objeto al formulario para editar -->
                   <button class="btn btn-info btn-sm me-2 text-white" (click)="registro = item">

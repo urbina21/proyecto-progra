@@ -9,17 +9,19 @@ import { AreaconocimientoComponent } from './components/areaconocimiento/areacon
 import { CiudadComponent } from './components/ciudad/ciudad.component';
 import { TituloacademicoComponent } from './components/tituloacademico/tituloacademico.component';
 import { TituloacadEmpleadoComponent } from './components/tituloacad-empleado/tituloacad-empleado.component';
+import { EmpresaempleadoComponent } from './components/empresaempleado/empresaempleado.component';
 
 const routes: Routes = [
-    { path: 'empresa', component: EmpresaComponent },
-    { path: 'empleado', component: EmpleadoComponent },
-    { path: 'departamento', component: DepartamentoComponent },
-    { path: 'pais', component: PaisComponent },
-    { path: 'areaconoc-empleado', component: AreaconocEmpleadoComponent },
-    { path: 'areaconocimiento', component: AreaconocimientoComponent },
-    { path: 'ciudad', component: CiudadComponent },
-    { path: 'tituloacademico', component: TituloacademicoComponent },
-    { path: 'tituloacad-empleado', component: TituloacadEmpleadoComponent }
+    { path: 'empresa', component: EmpresaComponent, title: 'Empresa' },
+    { path: 'empleado', component: EmpleadoComponent, title: 'Empleado' },
+    { path: 'departamento', component: DepartamentoComponent, title: 'Departamento'},
+    { path: 'pais', component: PaisComponent, title: 'País' },
+    { path: 'areaconoc-empleado', component: AreaconocEmpleadoComponent, title: 'Área Conocimiento Empleado' },
+    { path: 'areaconocimiento', component: AreaconocimientoComponent, title: 'Área Conocimiento'},
+    { path: 'ciudad', component: CiudadComponent, title: 'Ciudad' },
+    { path: 'tituloacademico', component: TituloacademicoComponent, title: 'Titulo Académico' },
+    { path: 'tituloacad-empleado', component: TituloacadEmpleadoComponent, title: 'TituloAcad-Empleados'},
+    { path: 'empresaempleado', component: EmpresaempleadoComponent,title: 'Empresa-Empleado' },
 ];
 
 @NgModule({
