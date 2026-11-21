@@ -21,15 +21,11 @@
                 required>
             </div>
             <div class="mb-3">
-              <label for="nombre" class="form-label">ID País</label>
-              <input 
-                type="number" 
-                id="idpais" 
-                class="form-control" 
-                name="idpais" 
-                [(ngModel)]="registro.idpais" 
-                placeholder="Escriba el ID del pais" 
-                required>
+              <label for="nombre" class="form-label">País</label>
+              <select class="form-select" id="idpais" name="idpais" [(ngModel)]="registro.idpais" required>
+                <option [ngValue]="undefined">Seleccione País...</option>
+                <option *ngFor="let l of Paislist" [ngValue]="l.idpais">{{ l.nombre }}</option>
+              </select>
             </div>
 
             <div class="d-grid gap-2">
@@ -49,11 +45,15 @@
     <!-- TABLA DE REGISTROS -->
     <div class="col-md-8">
       <div class="card shadow-sm">
-        <div class="card-header bg-dark text-white">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
           <h5 class="mb-0">Listado de Departamentos</h5>
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm me-2" (click)="exportToExcel()">Exportar a Excel</button>
+            <button type="button" class="btn btn-light btn-sm" (click)="openPDF()">Descargar PDF</button>
+          </div>
         </div>
         <div class="card-body p-0">
-          <table class="table table-hover table-striped mb-0">
+          <table class="table table-hover table-striped mb-0" id="tabla">
             <thead class="table-light">
               <tr>
                 <th class="ps-3" style="width: 15%;">ID</th>

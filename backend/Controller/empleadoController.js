@@ -22,8 +22,12 @@ controller.edit = (req, res) => {
 
 controller.save = (req, res) => {
   const data = req.body;
+  if (data.fechafinpregrado) data.fechafinpregrado = String(data.fechafinpregrado).substring(0, 4);
   conexion.query('INSERT INTO empleado SET ?', [data], (err, result) => {
-    if (err) return res.status(500).json(err);
+    if (err) {
+      console.error('Error al guardar empleado:', err.sqlMessage);
+      return res.status(500).json(err);
+    }
     res.json(result);
   });
 };
@@ -31,6 +35,7 @@ controller.save = (req, res) => {
 controller.update = (req, res) => {
   const { idempleado } = req.params;
   const nuevo_empleado = req.body;
+  if (nuevo_empleado.fechafinpregrado) nuevo_empleado.fechafinpregrado = String(nuevo_empleado.fechafinpregrado).substring(0, 4);
   
   conexion.query('UPDATE empleado SET ? WHERE idempleado = ?', [nuevo_empleado, idempleado], (err, result) => {
     if (err) return res.status(500).json(err);

@@ -71,7 +71,7 @@ export interface pais {
 }
 
 export interface tituloacademico {
-  idtituloacademico?: number;
+  idtuloacademico?: number;
   nombretitulo?: string;
   estado?: string;
 }

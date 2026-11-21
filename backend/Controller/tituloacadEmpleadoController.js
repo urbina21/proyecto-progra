@@ -14,7 +14,7 @@ controller.list = (req, res) => {
 
 controller.edit = (req, res) => {
   const { idtituloacademicoempleado } = req.params;
-  conexion.query('SELECT * FROM tituloacademidoempleado WHERE idtituloacademicoempleado = ?', [idtituloacademicoempleado], (err, tituloacademicoempleado) => {
+  conexion.query('SELECT * FROM tituloacademicoempleado WHERE idtituloacademicoempleado = ?', [idtituloacademicoempleado], (err, tituloacademicoempleado) => {
     if (err) return res.status(500).json(err);
     res.json(tituloacademicoempleado[0]);
   });
@@ -42,7 +42,7 @@ controller.delete = (req, res) => {
   const { idtituloacademicoempleado } = req.params;
 
   conexion.query(
-    "UPDATE tituloacadEmpleado SET estado = 'Inactivo' WHERE idtituloacademicoempleado = ?",
+    "UPDATE tituloacademicoempleado SET estado = 'Inactivo' WHERE idtituloacademicoempleado = ?",
     [idtituloacademicoempleado],
     (err, result) => {
       if (err) {

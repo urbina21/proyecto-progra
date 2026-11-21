@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { DataService } from '../../services/data.service';
 import { pais } from 'src/app/interfaces/user'; 
+import * as XLSX from 'xlsx';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 @Component({
   selector: 'app-pais',
@@ -8,6 +11,8 @@ import { pais } from 'src/app/interfaces/user';
   styleUrls: ['./pais.component.css']
 })
 export class PaisComponent implements OnInit{
+  name = 'Paises.xlsx';
+
 ruta ='/pais';
   lista: pais[] = [];
 
@@ -75,5 +80,28 @@ ruta ='/pais';
       nombre: '',
       estado: 'Activo'
     };
+  }
+
+  // Exportar la tabla a Excel
+  exportToExcel(): void {
+    let element = document.getElementById('tabla');
+    const worksheet: XLSX.WorkSheet = XLSX.utils.table_to_sheet(element);
+    const book: XLSX.WorkBook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(book, worksheet, 'Sheet1');
+    XLSX.writeFile(book, this.name);
+  }
+
+  // Exportar la tabla a PDF
+  public openPDF(): void {
+    let DATA: any = document.getElementById('tabla');
+    html2canvas(DATA).then((canvas) => {
+      let fileWidth = 208;
+      let fileHeight = (canvas.height * fileWidth) / canvas.width;
+      const FILEURI = canvas.toDataURL('image/png');
+      let PDF = new jsPDF('p', 'mm', 'a4');
+      let position = 0;
+      PDF.addImage(FILEURI, 'PNG', 0, position, fileWidth, fileHeight);
+      PDF.save('paises.pdf');
+    });
   }
 }

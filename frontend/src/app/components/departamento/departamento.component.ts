@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { DataService } from '../../services/data.service';
 import { departamento } from 'src/app/interfaces/user'; 
+import * as XLSX from 'xlsx';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 @Component({
   selector: 'app-departamento',
@@ -8,6 +11,9 @@ import { departamento } from 'src/app/interfaces/user';
   styleUrls: ['./departamento.component.css']
 })
 export class DepartamentoComponent implements OnInit{
+  name = 'Departamentos.xlsx';
+  Paislist: any[] = [];
+
 ruta ='/departamento';
   lista: departamento[] = [];
 
@@ -23,6 +29,7 @@ ruta ='/departamento';
 
   ngOnInit(): void {
     this.obtenerlista();
+    this.getDropListPais();
   }
 
   // GET: Traer todos los registros
@@ -79,4 +86,35 @@ ruta ='/departamento';
     };
   }
 
+
+  // Llena el Dropdownlist de País
+  getDropListPais(): void {
+    this.data.getDropListPais().subscribe({
+      next: (res: any[]) => { this.Paislist = res; },
+      error: (err) => console.error('Error al cargar País:', err)
+    });
+  }
+
+  // Exportar la tabla a Excel
+  exportToExcel(): void {
+    let element = document.getElementById('tabla');
+    const worksheet: XLSX.WorkSheet = XLSX.utils.table_to_sheet(element);
+    const book: XLSX.WorkBook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(book, worksheet, 'Sheet1');
+    XLSX.writeFile(book, this.name);
+  }
+
+  // Exportar la tabla a PDF
+  public openPDF(): void {
+    let DATA: any = document.getElementById('tabla');
+    html2canvas(DATA).then((canvas) => {
+      let fileWidth = 208;
+      let fileHeight = (canvas.height * fileWidth) / canvas.width;
+      const FILEURI = canvas.toDataURL('image/png');
+      let PDF = new jsPDF('p', 'mm', 'a4');
+      let position = 0;
+      PDF.addImage(FILEURI, 'PNG', 0, position, fileWidth, fileHeight);
+      PDF.save('departamentos.pdf');
+    });
+  }
 }
