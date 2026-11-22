@@ -29,6 +29,34 @@ getOne(id: string, url: string) {
     return this.http.post(`${this.API_URI}` + url + `/${id}`, updated);
   }
 
+  getDropListCiudad(): Observable<any[]> {
+    return this.http.get<any[]>(this.API_URI + '/ciudad');
+  }
+
+  getDropListDepartamento(): Observable<any[]> {
+    return this.http.get<any[]>(this.API_URI + '/departamento');
+  }
+
+  getDropListPais(): Observable<any[]> {
+    return this.http.get<any[]>(this.API_URI + '/pais');
+  }
+
+  getDropListEmpleado(): Observable<any[]> {
+    return this.http.get<any[]>(this.API_URI + '/empleado');
+  }
+
+  getDropListEmpresa(): Observable<any[]> {
+    return this.http.get<any[]>(this.API_URI + '/empresa');
+  }
+
+  getDropListAreaConocimiento(): Observable<any[]> {
+    return this.http.get<any[]>(this.API_URI + '/areaconocimiento');
+  }
+
+  getDropListTituloAcademico(): Observable<any[]> {
+    return this.http.get<any[]>(this.API_URI + '/tituloacademico');
+  }
+
   save<T>(Usuario: T, url: string)  {
      let headers = new HttpHeaders();
      headers = new HttpHeaders().set('Content-Type', 'application/json');

@@ -10,26 +10,18 @@
           <form (ngSubmit)="guardar()">
             
             <div class="mb-3">
-              <label for="nombre" class="form-label">ID Empleado</label>
-              <input 
-                type="number" 
-                id="idempleado" 
-                class="form-control" 
-                name="idempleado" 
-                [(ngModel)]="registro.idempleado" 
-                placeholder="Escriba el ID del Empleado" 
-                required>
+              <label for="nombre" class="form-label">Empleado</label>
+              <select class="form-select" id="idempleado" name="idempleado" [(ngModel)]="registro.idempleado" required>
+                <option [ngValue]="undefined">Seleccione Empleado...</option>
+                <option *ngFor="let l of Empleadolist" [ngValue]="l.idempleado">{{ l.nombre }}</option>
+              </select>
             </div>
             <div class="mb-3">
-              <label for="nombre" class="form-label">ID Área de Conocimiento</label>
-              <input 
-                type="number" 
-                id="idareaconocimiento" 
-                class="form-control" 
-                name="idareaconocimiento" 
-                [(ngModel)]="registro.idareaconocimiento" 
-                placeholder="Escriba el ID del Área de Conocimiento" 
-                required>
+              <label for="nombre" class="form-label">Área de Conocimiento</label>
+              <select class="form-select" id="idareaconocimiento" name="idareaconocimiento" [(ngModel)]="registro.idareaconocimiento" required>
+                <option [ngValue]="undefined">Seleccione Área de Conocimiento...</option>
+                <option *ngFor="let l of Areaconocimientolist" [ngValue]="l.idareaconocimiento">{{ (l.nombre || l.nombrearea) }}</option>
+              </select>
             </div>
 
             <div class="d-grid gap-2">
@@ -49,11 +41,15 @@
     <!-- TABLA DE REGISTROS -->
     <div class="col-md-8">
       <div class="card shadow-sm">
-        <div class="card-header bg-dark text-white">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
           <h5 class="mb-0">Listado de Áreas de Conocimiento - Empleados</h5>
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm me-2" (click)="exportToExcel()">Exportar a Excel</button>
+            <button type="button" class="btn btn-light btn-sm" (click)="openPDF()">Descargar PDF</button>
+          </div>
         </div>
         <div class="card-body p-0">
-          <table class="table table-hover table-striped mb-0">
+          <table class="table table-hover table-striped mb-0" id="tabla">
             <thead class="table-light">
               <tr>
                 <th class="ps-3" style="width: 15%;">ID</th>

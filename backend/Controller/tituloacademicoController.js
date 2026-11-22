@@ -39,11 +39,11 @@ controller.update = (req, res) => {
 };
 
 controller.delete = (req, res) => {
-  const { idtituloacademico } = req.params;
+  const { idtuloacademico } = req.params;
 
   conexion.query(
-    "UPDATE tituloacademico SET estado = 'Inactivo' WHERE idtituloacademico = ?",
-    [idtituloacademico],
+    "UPDATE tituloacademico SET estado = 'Inactivo' WHERE idtuloacademico = ?",
+    [idtuloacademico],
     (err, result) => {
       if (err) {
         console.error('Error al eliminar registro:', err);

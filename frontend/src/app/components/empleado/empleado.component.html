@@ -130,15 +130,11 @@
                 required>
             </div> 
              <div class="mb-3">
-              <label for="direccion" class="form-label">ID Ciudad</label>
-              <input 
-                type="number" 
-                id="idciudad" 
-                class="form-control" 
-                name="idciudad" 
-                [(ngModel)]="registro.idciudad" 
-                placeholder="Escriba el ID de la Ciudad" 
-                required>
+              <label for="direccion" class="form-label">Ciudad</label>
+              <select class="form-select" id="idciudad" name="idciudad" [(ngModel)]="registro.idciudad" required>
+                <option [ngValue]="undefined">Seleccione Ciudad...</option>
+                <option *ngFor="let l of Ciudadlist" [ngValue]="l.idciudad">{{ l.nombre }}</option>
+              </select>
             </div>
             
 
@@ -160,11 +156,15 @@
     <!-- TABLA DE REGISTROS -->
     <div class="col-md-12 mt-3 mb-3">
       <div class="card shadow-sm ">
-        <div class="card-header bg-dark text-white">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
           <h5 class="mb-0">Listado de Empleados</h5>
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm me-2" (click)="exportToExcel()">Exportar a Excel</button>
+            <button type="button" class="btn btn-light btn-sm" (click)="openPDF()">Descargar PDF</button>
+          </div>
         </div>
         <div class="card-body p-0">
-          <table class="table table-hover table-striped mb-0">
+          <table class="table table-hover table-striped mb-0" id="tabla">
             <thead class="table-light">
               <tr>
                 <th class="ps-3">ID</th>
@@ -175,7 +175,7 @@
                 <th>Correo</th>
                 <th>Linkedin</th>
                 <th>Facebook</th>
-                <th>LinkLK</th>
+                <th>Twitter</th>
                 <th>LinkFB</th>
                 <th>Fecha fin pregrado</th>
                 <th>Modalidad grado</th>
@@ -189,6 +189,18 @@
               <tr *ngFor="let item of lista">
                 <td class="ps-3">{{ item.idempleado }}</td>
                 <td>{{ item.nombre }}</td>
+                <td>{{ item.fechanacimiento | date:'dd/MM/yyyy' }}</td>
+                <td>{{ item.telefono }}</td>
+                <td>{{ item.direccion }}</td>
+                <td>{{ item.correo }}</td>
+                <td>{{ item.nombreLK }}</td>
+                <td>{{ item.nombreFB }}</td>
+                <td>{{ item.twitter }}</td>
+                <td>{{ item.linkFB }}</td>
+                <td>{{ item.fechafinpregrado }}</td>
+                <td>{{ item.modalidadgrado }}</td>
+                <td>{{ item.idciudad }}</td>
+                <td>{{ item.estado }}</td>
                 <td class="text-center">
                   <!-- Botón que pasa el objeto al formulario para editar -->
                   <button class="btn btn-info btn-sm me-2 text-white" (click)="registro = item">
@@ -200,7 +212,7 @@
                 </td>
               </tr>
               <tr *ngIf="lista.length === 0">
-                <td colspan="3" class="text-center text-muted py-4">
+                <td colspan="15" class="text-center text-muted py-4">
                   No hay empleados registrados.
                 </td>
               </tr>

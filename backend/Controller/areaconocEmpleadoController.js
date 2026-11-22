@@ -3,7 +3,7 @@ const conexion = require('../database/database');
 const controller = {};
 
 controller.list = (req, res) => {
-  conexion.query('SELECT * FROM areaconocEmpleado', (err, rows) => {
+  conexion.query('SELECT * FROM areaconocimientoempleado', (err, rows) => {
     if (err) {
       console.error('Error en la consulta:', err);
       return res.status(500).send(err);
@@ -15,7 +15,7 @@ controller.list = (req, res) => {
 
 controller.edit = (req, res) => {
   const { idareaconocimientoempleado } = req.params;
-  conexion.query('SELECT * FROM areaconocEmpleado WHERE idareaconociminetoempleado = ?', [idareaconocimientoempleado], (err, areaconocEmpleado) => {
+  conexion.query('SELECT * FROM areaconocimientoempleado WHERE idareaconocimientoempleado = ?', [idareaconocimientoempleado], (err, areaconocEmpleado) => {
     if (err) return res.status(500).json(err);
     res.json(areaconocEmpleado[0]);
   });
@@ -23,7 +23,7 @@ controller.edit = (req, res) => {
 
 controller.save = (req, res) => {
   const data = req.body;
-  conexion.query('INSERT INTO areaconocEmpleado SET ?', [data], (err, result) => {
+  conexion.query('INSERT INTO areaconocimientoempleado SET ?', [data], (err, result) => {
     if (err) return res.status(500).json(err);
     res.json(result);
   });
@@ -33,7 +33,7 @@ controller.update = (req, res) => {
   const { idareaconocimientoempleado } = req.params;
   const nuevo_areaconocEmpleado = req.body;
   
-  conexion.query('UPDATE areaconocEmpleado SET ? WHERE idareaconocimientoempleado = ?', [nuevo_areaconocEmpleado, idareaconocimientoempleado], (err, result) => {
+  conexion.query('UPDATE areaconocimientoempleado SET ? WHERE idareaconocimientoempleado = ?', [nuevo_areaconocEmpleado, idareaconocimientoempleado], (err, result) => {
     if (err) return res.status(500).json(err);
     res.json({ message: "Registro Actualizado" });
   });
@@ -43,7 +43,7 @@ controller.delete = (req, res) => {
   const { idareaconocimientoempleado } = req.params;
 
   conexion.query(
-    "UPDATE areaconocEmpleado SET estado = 'Inactivo' WHERE idareaconocimientoempleado = ?",
+    "UPDATE areaconocimientoempleado SET estado = 'Inactivo' WHERE idareaconocimientoempleado = ?",
     [idareaconocimientoempleado],
     (err, result) => {
       if (err) {

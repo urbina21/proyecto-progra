@@ -4,7 +4,7 @@
     <div class="col-md-4">
       <div class="card shadow-sm">
         <div class="card-header bg-primary text-white">
-          <h5 class="mb-0">{{ registro.idtituloacademico ? 'Editar Título Académico' : 'Registrar Título Académico' }}</h5>
+          <h5 class="mb-0">{{ registro.idtuloacademico ? 'Editar Título Académico' : 'Registrar Título Académico' }}</h5>
         </div>
         <div class="card-body">
           <form (ngSubmit)="guardar()">
@@ -23,7 +23,7 @@
 
             <div class="d-grid gap-2">
               <button type="submit" class="btn btn-success" [disabled]="!registro.nombretitulo?.trim()">
-                {{ registro.idtituloacademico ? 'Actualizar' : 'Guardar' }}
+                {{ registro.idtuloacademico ? 'Actualizar' : 'Guardar' }}
               </button>
               <button type="button" class="btn btn-secondary" (click)="limpiar()">
                 Limpiar / Cancelar
@@ -37,11 +37,15 @@
     <!-- TABLA DE REGISTROS -->
     <div class="col-md-8">
       <div class="card shadow-sm">
-        <div class="card-header bg-dark text-white">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
           <h5 class="mb-0">Listado de Títulos Académicos</h5>
+          <div>
+            <button type="button" class="btn btn-secondary btn-sm me-2" (click)="exportToExcel()">Exportar a Excel</button>
+            <button type="button" class="btn btn-light btn-sm" (click)="openPDF()">Descargar PDF</button>
+          </div>
         </div>
         <div class="card-body p-0">
-          <table class="table table-hover table-striped mb-0">
+          <table class="table table-hover table-striped mb-0" id="tabla">
             <thead class="table-light">
               <tr>
                 <th class="ps-3" style="width: 15%;">ID</th>
@@ -52,7 +56,7 @@
             </thead>
             <tbody>
               <tr *ngFor="let item of lista">
-                <td class="ps-3">{{ item.idtituloacademico }}</td>
+                <td class="ps-3">{{ item.idtuloacademico }}</td>
                 <td>{{ item.nombretitulo }}</td>
                 <td>{{ item.estado }}</td>
                 <td class="text-center">
@@ -60,7 +64,7 @@
                   <button class="btn btn-info btn-sm me-2 text-white" (click)="registro = item">
                     Editar
                   </button>
-                  <button class="btn btn-danger btn-sm" (click)="eliminar(item.idtituloacademico)">
+                  <button class="btn btn-danger btn-sm" (click)="eliminar(item.idtuloacademico)">
                     Eliminar
                   </button>
                 </td>
@@ -75,3 +79,5 @@
         </div>
       </div>
     </div>
+</div>
+</div>

@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { DataService } from '../../services/data.service';
 import { ciudad } from 'src/app/interfaces/user'; 
+import * as XLSX from 'xlsx';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 @Component({
   selector: 'app-ciudad',
@@ -8,6 +11,9 @@ import { ciudad } from 'src/app/interfaces/user';
   styleUrls: ['./ciudad.component.css']
 })
 export class CiudadComponent implements OnInit {
+  name = 'Ciudades.xlsx';
+  Departamentolist: any[] = [];
+
   ruta ='/ciudad';
   lista: ciudad[] = [];
 
@@ -23,6 +29,7 @@ export class CiudadComponent implements OnInit {
 
   ngOnInit(): void {
     this.obtenerlista();
+    this.getDropListDepartamento();
   }
 
   // GET: Traer todos los registros
@@ -77,5 +84,36 @@ export class CiudadComponent implements OnInit {
       iddepartamento: undefined,
       estado: 'Activo'
     };
+  }
+
+  // Llena el Dropdownlist de Departamento
+  getDropListDepartamento(): void {
+    this.data.getDropListDepartamento().subscribe({
+      next: (res: any[]) => { this.Departamentolist = res; },
+      error: (err) => console.error('Error al cargar Departamento:', err)
+    });
+  }
+
+  // Exportar la tabla a Excel
+  exportToExcel(): void {
+    let element = document.getElementById('tabla');
+    const worksheet: XLSX.WorkSheet = XLSX.utils.table_to_sheet(element);
+    const book: XLSX.WorkBook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(book, worksheet, 'Sheet1');
+    XLSX.writeFile(book, this.name);
+  }
+
+  // Exportar la tabla a PDF
+  public openPDF(): void {
+    let DATA: any = document.getElementById('tabla');
+    html2canvas(DATA).then((canvas) => {
+      let fileWidth = 208;
+      let fileHeight = (canvas.height * fileWidth) / canvas.width;
+      const FILEURI = canvas.toDataURL('image/png');
+      let PDF = new jsPDF('p', 'mm', 'a4');
+      let position = 0;
+      PDF.addImage(FILEURI, 'PNG', 0, position, fileWidth, fileHeight);
+      PDF.save('ciudades.pdf');
+    });
   }
 }
