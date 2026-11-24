@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { DataService } from './services/data.service';
+import { AuthService } from './services/auth.service';
 
 @Component({
   selector: 'app-root',
@@ -9,5 +11,10 @@ import { DataService } from './services/data.service';
 export class AppComponent {
   title = 'frontend';
 
-  constructor(public Data: DataService) {}
+  constructor(public Data: DataService, public auth: AuthService, private router: Router) {}
+
+  cerrarSesion() {
+    this.auth.logout();
+    this.router.navigate(['/login']);
+  }
 }

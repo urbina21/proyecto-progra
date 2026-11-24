@@ -21,20 +21,23 @@ const paisRoutes = require('./Rutas/pais');
 const areaconocEmpleadoRoutes = require('./Rutas/areaconocEmpleado');
 const areaconocimientoRoutes = require('./Rutas/areaconocimiento');
 const ciudadRoutes = require('./Rutas/ciudad');
+const authRoutes = require('./Rutas/auth');
+const verificarToken = require('./middleware/verificarToken');
 const tituloacademicoRoutes = require('./Rutas/tituloacademico');
 const empresaempleadoRoutes = require('./Rutas/empresaempleado');
 const tituloacadEmpleadoRoutes = require('./Rutas/tituloacadEmpleado');
 
-app.use('/api/empresa', empresaRoutes);
-app.use('/api/ciudad', ciudadRoutes);
-app.use('/api/empleado', empleadoRoutes);
-app.use('/api/pais', paisRoutes);
-app.use('/api/departamento', departamentoRoutes);
-app.use('/api/areaconocEmpleado', areaconocEmpleadoRoutes);
-app.use('/api/tituloacademico', tituloacademicoRoutes);
-app.use('/api/tituloacadEmpleado', tituloacadEmpleadoRoutes);
-app.use('/api/areaconocimiento', areaconocimientoRoutes);
-app.use('/api/empresaempleado', empresaempleadoRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/empresa', verificarToken, empresaRoutes);
+app.use('/api/ciudad', verificarToken, ciudadRoutes);
+app.use('/api/empleado', verificarToken, empleadoRoutes);
+app.use('/api/pais', verificarToken, paisRoutes);
+app.use('/api/departamento', verificarToken, departamentoRoutes);
+app.use('/api/areaconocEmpleado', verificarToken, areaconocEmpleadoRoutes);
+app.use('/api/tituloacademico', verificarToken, tituloacademicoRoutes);
+app.use('/api/tituloacadEmpleado', verificarToken, tituloacadEmpleadoRoutes);
+app.use('/api/areaconocimiento', verificarToken, areaconocimientoRoutes);
+app.use('/api/empresaempleado', verificarToken, empresaempleadoRoutes);
 
 
 

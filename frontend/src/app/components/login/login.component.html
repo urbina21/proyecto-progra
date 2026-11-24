@@ -1,0 +1,30 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-logo">👥</div>
+    <h2 class="login-title">Recursos Humanos</h2>
+    <p class="login-sub">Inicia sesión para continuar</p>
+
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+      <label for="email" class="login-label">Correo electrónico</label>
+      <div class="login-field">
+        <span class="login-icon">✉️</span>
+        <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" [(ngModel)]="email" required autocomplete="username" />
+      </div>
+
+      <label for="password" class="login-label">Contraseña</label>
+      <div class="login-field">
+        <span class="login-icon">🔒</span>
+        <input [type]="verPassword ? 'text' : 'password'" id="password" name="password" placeholder="Tu contraseña" [(ngModel)]="password" required autocomplete="current-password" />
+        <button type="button" class="login-eye" (click)="verPassword = !verPassword" [title]="verPassword ? 'Ocultar' : 'Mostrar'">
+          {{ verPassword ? '🙈' : '👁️' }}
+        </button>
+      </div>
+
+      <div *ngIf="errorMensaje" class="login-error">⚠️ {{ errorMensaje }}</div>
+
+      <button type="submit" class="login-btn" [disabled]="!loginForm.form.valid || cargando">
+        {{ cargando ? 'Entrando...' : 'Entrar' }}
+      </button>
+    </form>
+  </div>
+</div>
