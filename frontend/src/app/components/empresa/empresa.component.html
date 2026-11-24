@@ -46,6 +46,11 @@
             <button type="button" class="btn btn-light btn-sm" (click)="openPDF()">Descargar PDF</button>
           </div>
         </div>
+        <div class="card-body border-bottom">
+          <div class="form-group">
+            <input type="text" class="form-control" name="filterPost" placeholder="Digite la Empresa que desea Buscar" [(ngModel)]="filterPost">
+          </div>
+        </div>
         <div class="card-body p-0">
           <table class="table table-hover table-striped mb-0" id="tabla">
             <thead class="table-light">
@@ -57,7 +62,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let emp of lista">
+              <tr *ngFor="let emp of lista | filterempresa:filterPost">
                 <td class="ps-3">{{ emp.idempresa }}</td>
                 <td>{{ emp.nombreempresa }}</td>
                 <td>{{ emp.estado }}</td>

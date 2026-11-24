@@ -48,6 +48,11 @@
             <button type="button" class="btn btn-light btn-sm" (click)="openPDF()">Descargar PDF</button>
           </div>
         </div>
+        <div class="card-body border-bottom">
+          <div class="form-group">
+            <input type="text" class="form-control" name="filterPost" placeholder="Digite lo que desea Buscar" [(ngModel)]="filterPost">
+          </div>
+        </div>
         <div class="card-body p-0">
           <table class="table table-hover table-striped mb-0" id="tabla">
             <thead class="table-light">
@@ -60,7 +65,7 @@
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let item of lista">
+              <tr *ngFor="let item of lista | filterareaconocempleado:filterPost">
                 <td class="ps-3">{{ item.idareaconocimientoempleado }}</td>
                 <td>{{ item.idempleado }}</td>
                 <td>{{ item.idareaconocimiento }}</td>
