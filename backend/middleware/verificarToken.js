@@ -6,7 +6,7 @@ const verificarToken = (req, res, next) => {
   const token = authHeader && authHeader.split(' ')[1];
 
   if (!token) {
-    return res.status(403).json({ error: 'Acceso denegado. No hay token.' });
+    return res.status(401).json({ error: 'Acceso denegado. No hay token.' });
   }
 
   jwt.verify(token, process.env.JWT_SECRET, (err, usuarioDecodificado) => {

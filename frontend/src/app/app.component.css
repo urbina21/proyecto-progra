@@ -1,0 +1,48 @@
+.topbar {
+  position: sticky; top: 0; z-index: 1030; height: 58px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: #1f2937; color: #fff; padding: 0 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.topbar-izq { display: flex; align-items: center; gap: 12px; }
+.topbar-marca { color: #fff; font-size: 20px; text-decoration: none; font-weight: 600; }
+.topbar-marca:hover { color: #fff; }
+.topbar-der { display: flex; align-items: center; gap: 16px; }
+.topbar-usuario { color: #cbd5e1; font-size: 15px; }
+.menu-btn { display: none; background: transparent; border: none; color: #fff; font-size: 24px; cursor: pointer; }
+
+.cuerpo { display: flex; align-items: flex-start; }
+
+.lateral {
+  width: 250px; flex-shrink: 0;
+  background: #273244; min-height: calc(100vh - 58px);
+  position: sticky; top: 58px; align-self: flex-start;
+  padding: 14px 0; overflow-y: auto; max-height: calc(100vh - 58px);
+}
+.lat-link {
+  display: block; padding: 11px 22px; color: #cbd5e1; text-decoration: none;
+  border-left: 4px solid transparent; transition: background 0.15s, color 0.15s;
+}
+.lat-link:hover { background: #324057; color: #fff; }
+.lat-link.activo { background: #324057; color: #fff; border-left-color: #8f4fe0; font-weight: 600; }
+.lat-grupo {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  padding: 11px 22px; background: transparent; border: none; border-left: 4px solid transparent;
+  color: #cbd5e1; text-align: left; cursor: pointer; font-size: inherit;
+}
+.lat-grupo:hover { background: #324057; color: #fff; }
+.lat-sub { background: #1f2937; }
+.lat-sub .lat-link { padding-left: 46px; font-size: 14px; }
+
+.principal { flex: 1; min-width: 0; padding: 24px; }
+
+@media (max-width: 991px) {
+  .menu-btn { display: block; }
+  .topbar-usuario { display: none; }
+  .lateral {
+    position: fixed; top: 58px; left: 0; z-index: 1020;
+    transform: translateX(-100%); transition: transform 0.25s ease;
+  }
+  .lateral.abierto { transform: translateX(0); box-shadow: 6px 0 16px rgba(0, 0, 0, 0.35); }
+  .principal { padding: 16px; }
+}

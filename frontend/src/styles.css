@@ -1,1 +1,49 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* ===== TABLAS BONITAS (inicio) ===== */
+body { background: #f3f5fb; }
+
+/* Las pantallas usan todo el ancho junto al menu lateral */
+.principal .container { max-width: 100%; padding-left: 0; padding-right: 0; margin-top: 0 !important; }
+
+/* Tarjetas */
+.principal .card { border: none; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 16px rgba(30, 60, 114, 0.10) !important; }
+.principal .card-header { border-bottom: none; padding: 14px 20px; }
+.principal .card-header h5 { font-weight: 700; letter-spacing: 0.2px; }
+.principal .card-header.bg-primary { background: linear-gradient(135deg, #2a5298, #6a11cb) !important; }
+.principal .card-header.bg-dark { background: linear-gradient(135deg, #1e3c72, #2a5298) !important; }
+
+/* Formularios */
+.principal .form-label { font-weight: 600; color: #374151; }
+.principal .form-control, .principal .form-select {
+  border: 1.5px solid #dcdfe6; border-radius: 10px; padding: 9px 12px; background-color: #f8f9fc;
+}
+.principal .form-control:focus, .principal .form-select:focus {
+  border-color: #6a11cb; background-color: #fff; box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.15);
+}
+
+/* Tablas */
+.principal .table { --bs-table-striped-bg: #f6f7fd; --bs-table-hover-bg: #e9eeff; margin-bottom: 0; }
+.principal .table thead.table-light th {
+  background: #e8edfb; color: #1e3c72; text-transform: uppercase; font-size: 12px;
+  letter-spacing: 0.6px; border-bottom: 2px solid #c7d2f5; padding-top: 12px; padding-bottom: 12px;
+}
+.principal .table td { vertical-align: middle; }
+
+/* Botones */
+.principal .btn { border: none; border-radius: 10px; font-weight: 600; transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s; }
+.principal .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18); }
+.principal .btn-success { background: linear-gradient(135deg, #198754, #3cb371); }
+.principal .btn-secondary { background: linear-gradient(135deg, #64748b, #8492a6); }
+.principal .btn-info { background: linear-gradient(135deg, #0d8abc, #27b3e0); color: #fff; }
+.principal .btn-danger { background: linear-gradient(135deg, #dc3545, #ef6b78); }
+.principal .btn-primary { background: linear-gradient(135deg, #2a5298, #6a11cb); }
+.principal .btn-warning { background: linear-gradient(135deg, #e69a0c, #f5be4d); color: #fff; }
+
+/* Etiqueta de estado */
+.badge-estado {
+  display: inline-block; padding: 3px 12px; border-radius: 12px; font-size: 12px; font-weight: 700;
+  background: #dcf5e6; color: #167a43;
+}
+.badge-estado.inactivo { background: #fde2e4; color: #b4232f; }
+/* ===== TABLAS BONITAS (fin) ===== */

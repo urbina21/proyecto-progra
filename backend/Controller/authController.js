@@ -13,7 +13,7 @@ authController.registrar = async (req, res) => {
     }
     const salt = await bcrypt.genSalt(10);
     const passwordEncriptada = await bcrypt.hash(password, salt);
-    const sql = 'INSERT INTO usuarios (email, password, nombre) VALUES (?, ?, ?)';
+    const sql = "INSERT INTO usuarios (email, password, nombre, rol) VALUES (?, ?, ?, 'consulta')";
     conexion.query(sql, [email, passwordEncriptada, nombre || null], (err) => {
       if (err) {
         if (err.code === 'ER_DUP_ENTRY') return res.status(409).json({ error: 'Ese correo ya esta registrado' });
@@ -51,11 +51,11 @@ authController.login = (req, res) => {
       return res.status(401).json({ error: 'Usuario o contrasena incorrectos' });
     }
     const token = jwt.sign(
-      { id: usuario.id, email: usuario.email },
+      { id: usuario.id, email: usuario.email, rol: usuario.rol || 'consulta' },
       process.env.JWT_SECRET,
       { expiresIn: '2h' }
     );
-    res.json({ mensaje: 'Login exitoso', token, nombre: usuario.nombre || usuario.email });
+    res.json({ mensaje: 'Login exitoso', token, nombre: usuario.nombre || usuario.email, rol: usuario.rol || 'consulta' });
   });
 };
 

@@ -65,7 +65,7 @@
               <tr *ngFor="let emp of lista | filterempresa:filterPost">
                 <td class="ps-3">{{ emp.idempresa }}</td>
                 <td>{{ emp.nombreempresa }}</td>
-                <td>{{ emp.estado }}</td>
+                <td><span class="badge-estado" [ngClass]="{ 'inactivo': (emp.estado || '').toLowerCase() === 'inactivo' }">{{ emp.estado }}</span></td>
                 <td class="text-center">
                   <!-- Botón que pasa el objeto al formulario para editar -->
                   <button class="btn btn-info btn-sm me-2 text-white" (click)="registro = emp">

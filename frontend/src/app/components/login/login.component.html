@@ -5,10 +5,10 @@
     <p class="login-sub">Inicia sesión para continuar</p>
 
     <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
-      <label for="email" class="login-label">Correo electrónico</label>
+      <label for="email" class="login-label">Usuario</label>
       <div class="login-field">
         <span class="login-icon">✉️</span>
-        <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" [(ngModel)]="email" required autocomplete="username" />
+        <input type="text" id="email" name="email" placeholder="Tu usuario" [(ngModel)]="email" required autocomplete="username" />
       </div>
 
       <label for="password" class="login-label">Contraseña</label>

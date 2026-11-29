@@ -1,0 +1,61 @@
+<!-- Banner de bienvenida -->
+<div class="banner">
+  <div>
+    <p class="banner-fecha">{{ fecha }}</p>
+    <h2>{{ saludo() }}, {{ auth.nombreUsuario() }}</h2>
+    <p class="banner-sub">{{ descripcionRango() }}</p>
+  </div>
+  <div class="banner-der">
+    <span class="banner-rol">{{ auth.nombreRol() }}</span>
+    <div class="banner-total">
+      <strong>{{ totalRegistros }}</strong>
+      <small>registros en total</small>
+    </div>
+  </div>
+</div>
+
+<!-- Cuadros con totales -->
+<div class="cuadros">
+  <a class="cuadro" *ngFor="let c of visibles" [ngClass]="c.clase" [routerLink]="'/' + c.ruta">
+    <span class="cuadro-icono">{{ c.icono }}</span>
+    <span class="cuadro-total">{{ c.total !== undefined ? c.total : '…' }}</span>
+    <span class="cuadro-titulo">{{ c.titulo }}</span>
+  </a>
+</div>
+
+<!-- Paneles -->
+<div class="row g-4 mt-1" *ngIf="auth.puedeVer('empleado')">
+  <div class="col-lg-7">
+    <div class="panel">
+      <div class="panel-cab">
+        <h5>Últimos empleados registrados</h5>
+        <a routerLink="/empleado">Ver todos →</a>
+      </div>
+      <div *ngIf="recientes.length === 0" class="vacio">Aún no hay empleados registrados.</div>
+      <div class="persona" *ngFor="let e of recientes">
+        <div class="avatar">{{ e.inicial }}</div>
+        <div class="persona-info">
+          <strong>{{ e.nombre }}</strong>
+          <small>{{ e.correo }}</small>
+        </div>
+        <span class="etiqueta">{{ e.ciudad }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="panel">
+      <div class="panel-cab">
+        <h5>Empleados por ciudad</h5>
+      </div>
+      <div *ngIf="porCiudad.length === 0" class="vacio">Sin datos para mostrar.</div>
+      <div class="barra-fila" *ngFor="let c of porCiudad">
+        <div class="barra-texto">
+          <span>{{ c.nombre }}</span>
+          <strong>{{ c.total }}</strong>
+        </div>
+        <div class="barra-fondo"><div class="barra-relleno" [style.width.%]="c.pct"></div></div>
+      </div>
+    </div>
+  </div>
+</div>

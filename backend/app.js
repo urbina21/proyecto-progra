@@ -1,4 +1,5 @@
 require('dotenv').config();
+require('./database/inicializarAuth');
 const express= require('express');
 const cors = require('cors');
 const app= express();
@@ -23,21 +24,22 @@ const areaconocimientoRoutes = require('./Rutas/areaconocimiento');
 const ciudadRoutes = require('./Rutas/ciudad');
 const authRoutes = require('./Rutas/auth');
 const verificarToken = require('./middleware/verificarToken');
+const { permiso } = require('./middleware/permisos');
 const tituloacademicoRoutes = require('./Rutas/tituloacademico');
 const empresaempleadoRoutes = require('./Rutas/empresaempleado');
 const tituloacadEmpleadoRoutes = require('./Rutas/tituloacadEmpleado');
 
 app.use('/api/auth', authRoutes);
-app.use('/api/empresa', verificarToken, empresaRoutes);
-app.use('/api/ciudad', verificarToken, ciudadRoutes);
-app.use('/api/empleado', verificarToken, empleadoRoutes);
-app.use('/api/pais', verificarToken, paisRoutes);
-app.use('/api/departamento', verificarToken, departamentoRoutes);
-app.use('/api/areaconocEmpleado', verificarToken, areaconocEmpleadoRoutes);
-app.use('/api/tituloacademico', verificarToken, tituloacademicoRoutes);
-app.use('/api/tituloacadEmpleado', verificarToken, tituloacadEmpleadoRoutes);
-app.use('/api/areaconocimiento', verificarToken, areaconocimientoRoutes);
-app.use('/api/empresaempleado', verificarToken, empresaempleadoRoutes);
+app.use('/api/empresa', verificarToken, permiso('empresa'), empresaRoutes);
+app.use('/api/ciudad', verificarToken, permiso('ciudad'), ciudadRoutes);
+app.use('/api/empleado', verificarToken, permiso('empleado'), empleadoRoutes);
+app.use('/api/pais', verificarToken, permiso('pais'), paisRoutes);
+app.use('/api/departamento', verificarToken, permiso('departamento'), departamentoRoutes);
+app.use('/api/areaconocEmpleado', verificarToken, permiso('areaconocEmpleado'), areaconocEmpleadoRoutes);
+app.use('/api/tituloacademico', verificarToken, permiso('tituloacademico'), tituloacademicoRoutes);
+app.use('/api/tituloacadEmpleado', verificarToken, permiso('tituloacadEmpleado'), tituloacadEmpleadoRoutes);
+app.use('/api/areaconocimiento', verificarToken, permiso('areaconocimiento'), areaconocimientoRoutes);
+app.use('/api/empresaempleado', verificarToken, permiso('empresaempleado'), empresaempleadoRoutes);
 
 
 

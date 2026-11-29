@@ -16,10 +16,15 @@ export class AuthInterceptor implements HttpInterceptor {
     }
     return next.handle(peticion).pipe(
       catchError((error: HttpErrorResponse) => {
-        // Token vencido o invalido: se cierra la sesion y se manda al login
-        if ((error.status === 401 || error.status === 403) && !req.url.includes('/auth/login')) {
-          this.auth.logout();
-          this.router.navigate(['/login']);
+        if (!req.url.includes('/auth/login')) {
+          if (error.status === 401) {
+            // Token vencido o invalido: se cierra la sesion y se manda al login
+            this.auth.logout();
+            this.router.navigate(['/login']);
+          } else if (error.status === 403) {
+            // Su rango no permite esa accion
+            alert(error.error?.error || 'Tu rango no tiene permiso para esta accion.');
+          }
         }
         return throwError(() => error);
       })

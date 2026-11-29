@@ -10,11 +10,15 @@ import { AuthService } from './services/auth.service';
 })
 export class AppComponent {
   title = 'frontend';
+  menuAbierto = false;
+  geoAbierto = true;
+  regAbierto = true;
 
   constructor(public Data: DataService, public auth: AuthService, private router: Router) {}
 
   cerrarSesion() {
     this.auth.logout();
+    this.menuAbierto = false;
     this.router.navigate(['/login']);
   }
 }

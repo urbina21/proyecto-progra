@@ -11,10 +11,12 @@ import { TituloacademicoComponent } from './components/tituloacademico/tituloaca
 import { TituloacadEmpleadoComponent } from './components/tituloacad-empleado/tituloacad-empleado.component';
 import { EmpresaempleadoComponent } from './components/empresaempleado/empresaempleado.component';
 import { LoginComponent } from './components/login/login.component';
+import { InicioComponent } from './components/inicio/inicio.component';
 import { authGuard } from './guards/auth.guard';
 
 const routes: Routes = [
     { path: 'login', component: LoginComponent, title: 'Iniciar Sesión' },
+    { path: 'inicio', component: InicioComponent, canActivate: [authGuard], title: 'Inicio' },
     { path: '', redirectTo: 'login', pathMatch: 'full' },
     { path: 'empresa', component: EmpresaComponent, canActivate: [authGuard], title: 'Empresa' },
     { path: 'empleado', component: EmpleadoComponent, canActivate: [authGuard], title: 'Empleado' },

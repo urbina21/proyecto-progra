@@ -17,6 +17,7 @@ import { AreaconocEmpleadoComponent } from './components/areaconoc-empleado/area
 import { TituloacademicoComponent } from './components/tituloacademico/tituloacademico.component';
 import { TituloacadEmpleadoComponent } from './components/tituloacad-empleado/tituloacad-empleado.component';
 import { LoginComponent } from './components/login/login.component';
+import { InicioComponent } from './components/inicio/inicio.component';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
 
 import { FilterareaconocempleadoPipe } from './pipes/areaconocempleado-pipe/filterareaconocempleado.pipe';
@@ -31,6 +32,7 @@ import { FiltertituloacademicoPipe } from './pipes/tituloacademico-pipe/filterti
 import { FiltertituloacadempleadoPipe } from './pipes/tituloacadempleado-pipe/filtertituloacadempleado.pipe';
 @NgModule({
   declarations: [
+    InicioComponent,
     LoginComponent,
     FilterareaconocempleadoPipe,
     FilterareaconocimientoPipe,

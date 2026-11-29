@@ -1,60 +1,52 @@
-<!-- Navbar Principal -->
-<nav *ngIf="auth.estaLogueado()" class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
-  <div class="container-fluid">
-    <a class="navbar-brand" routerLink="/">Recursos Humanos</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav me-auto">
-        
-        <!-- Catálogos Geográficos -->
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-            Geografía
-          </a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" routerLink="/pais" routerLinkActive="active">Países</a></li>
-            <li><a class="dropdown-item" routerLink="/departamento" routerLinkActive="active">Departamentos</a></li>
-            <li><a class="dropdown-item" routerLink="/ciudad" routerLinkActive="active">Ciudades</a></li>
-          </ul>
-        </li>
-
-        <!-- Entidades Principales -->
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/empresa" routerLinkActive="active">Empresas</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/empleado" routerLinkActive="active">Empleados</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/areaconocimiento" routerLinkActive="active">Áreas de Conocimiento</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/tituloacademico" routerLinkActive="active">Títulos Académicos</a>
-        </li>
-
-        <!-- Asignaciones / Registros Intermedios -->
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-            Registros Empleados
-          </a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" routerLink="/empresaempleado" routerLinkActive="active">Historial Laboral</a></li>
-            <li><a class="dropdown-item" routerLink="/tituloacad-empleado" routerLinkActive="active">Formación Académica</a></li>
-            <li><a class="dropdown-item" routerLink="/areaconoc-empleado" routerLinkActive="active">Capacidades</a></li>
-          </ul>
-        </li>
-
-      </ul>
-      <span class="navbar-text me-3">{{ auth.nombreUsuario() }}</span>
-      <button class="btn btn-outline-light btn-sm" (click)="cerrarSesion()">Cerrar sesión</button>
-    </div>
+<!-- Barra superior: nombre del sistema, usuario y cerrar sesión -->
+<nav class="topbar" *ngIf="auth.estaLogueado()">
+  <div class="topbar-izq">
+    <button class="menu-btn" type="button" (click)="menuAbierto = !menuAbierto">☰</button>
+    <a class="topbar-marca" routerLink="/inicio">Recursos Humanos</a>
+  </div>
+  <div class="topbar-der">
+    <span class="topbar-usuario">{{ auth.nombreUsuario() }} · {{ auth.nombreRol() }}</span>
+    <button class="btn btn-outline-light btn-sm" type="button" (click)="cerrarSesion()">Cerrar sesión</button>
   </div>
 </nav>
 
-<!-- Aquí es donde Angular inyectará tus formularios mágicamente -->
-<div class="container">
-  <router-outlet></router-outlet>
+<div [class.cuerpo]="auth.estaLogueado()">
+
+  <!-- Menú lateral -->
+  <aside class="lateral" *ngIf="auth.estaLogueado()" [class.abierto]="menuAbierto">
+    <a class="lat-link" routerLink="/inicio" routerLinkActive="activo" (click)="menuAbierto = false">🏠 Inicio</a>
+
+    <a class="lat-link" *ngIf="auth.puedeVer('empresa')" routerLink="/empresa" routerLinkActive="activo" (click)="menuAbierto = false">🏢 Empresas</a>
+    <a class="lat-link" *ngIf="auth.puedeVer('empleado')" routerLink="/empleado" routerLinkActive="activo" (click)="menuAbierto = false">👤 Empleados</a>
+
+    <div *ngIf="auth.puedeVer('empresaempleado')">
+      <button class="lat-grupo" type="button" (click)="regAbierto = !regAbierto">
+        <span>📂 Registros Empleados</span><span>{{ regAbierto ? '▾' : '▸' }}</span>
+      </button>
+      <div class="lat-sub" *ngIf="regAbierto">
+        <a class="lat-link" routerLink="/empresaempleado" routerLinkActive="activo" (click)="menuAbierto = false">Historial Laboral</a>
+        <a class="lat-link" routerLink="/tituloacad-empleado" routerLinkActive="activo" (click)="menuAbierto = false">Formación Académica</a>
+        <a class="lat-link" routerLink="/areaconoc-empleado" routerLinkActive="activo" (click)="menuAbierto = false">Capacidades</a>
+      </div>
+    </div>
+
+    <a class="lat-link" *ngIf="auth.puedeVer('areaconocimiento')" routerLink="/areaconocimiento" routerLinkActive="activo" (click)="menuAbierto = false">📚 Áreas de Conocimiento</a>
+    <a class="lat-link" *ngIf="auth.puedeVer('tituloacademico')" routerLink="/tituloacademico" routerLinkActive="activo" (click)="menuAbierto = false">📜 Títulos Académicos</a>
+
+    <div *ngIf="auth.puedeVer('pais')">
+      <button class="lat-grupo" type="button" (click)="geoAbierto = !geoAbierto">
+        <span>🌎 Geografía</span><span>{{ geoAbierto ? '▾' : '▸' }}</span>
+      </button>
+      <div class="lat-sub" *ngIf="geoAbierto">
+        <a class="lat-link" routerLink="/pais" routerLinkActive="activo" (click)="menuAbierto = false">Países</a>
+        <a class="lat-link" routerLink="/departamento" routerLinkActive="activo" (click)="menuAbierto = false">Departamentos</a>
+        <a class="lat-link" routerLink="/ciudad" routerLinkActive="activo" (click)="menuAbierto = false">Ciudades</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Aquí Angular muestra cada pantalla -->
+  <main [class.principal]="auth.estaLogueado()" [class.container]="!auth.estaLogueado()">
+    <router-outlet></router-outlet>
+  </main>
 </div>

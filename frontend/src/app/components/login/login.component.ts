@@ -20,7 +20,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     document.body.classList.add('login-bg');
     if (this.authService.estaLogueado()) {
-      this.router.navigate(['/empresa']);
+      this.router.navigate(['/inicio']);
     }
   }
 
@@ -34,7 +34,7 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.authService.login(this.email, this.password).subscribe({
       next: () => {
         this.cargando = false;
-        this.router.navigate(['/empresa']);
+        this.router.navigate(['/inicio']);
       },
       error: (err) => {
         this.cargando = false;

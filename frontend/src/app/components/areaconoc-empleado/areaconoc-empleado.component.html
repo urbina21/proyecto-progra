@@ -69,7 +69,7 @@
                 <td class="ps-3">{{ item.idareaconocimientoempleado }}</td>
                 <td>{{ item.idempleado }}</td>
                 <td>{{ item.idareaconocimiento }}</td>
-                <td>{{ item.estado }}</td>
+                <td><span class="badge-estado" [ngClass]="{ 'inactivo': (item.estado || '').toLowerCase() === 'inactivo' }">{{ item.estado }}</span></td>
                 <td class="text-center">
                   <!-- Botón que pasa el objeto al formulario para editar -->
                   <button class="btn btn-info btn-sm me-2 text-white" (click)="registro = item">
