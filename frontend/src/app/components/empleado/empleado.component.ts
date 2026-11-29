@@ -134,4 +134,9 @@ export class EmpleadoComponent implements OnInit {
       PDF.save('empleados.pdf');
     });
   }
+
+  nombreCiudad(id: any): string {
+    const c = this.Ciudadlist.find((x: any) => x.idciudad == id);
+    return c ? c.nombre : id;
+  }
 }

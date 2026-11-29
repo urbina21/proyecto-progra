@@ -184,7 +184,7 @@
                 <th>LinkFB</th>
                 <th>Fecha fin pregrado</th>
                 <th>Modalidad grado</th>
-                <th>ID Ciudad</th>
+                <th>Ciudad</th>
                 <th>Estado</th>
 
                 <th class="text-center" style="width: 25%;">Acciones</th>
@@ -204,7 +204,7 @@
                 <td>{{ item.linkFB }}</td>
                 <td>{{ item.fechafinpregrado }}</td>
                 <td>{{ item.modalidadgrado }}</td>
-                <td>{{ item.idciudad }}</td>
+                <td>{{ nombreCiudad(item.idciudad) }}</td>
                 <td><span class="badge-estado" [ngClass]="{ 'inactivo': (item.estado || '').toLowerCase() === 'inactivo' }">{{ item.estado }}</span></td>
                 <td class="text-center">
                   <!-- Botón que pasa el objeto al formulario para editar -->
